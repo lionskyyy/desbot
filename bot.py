@@ -6,8 +6,13 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 import os
 
 API_TOKEN = os.getenv("API_TOKEN")
-ADMIN_ID = int(os.getenv("ADMIN_ID"))
+ADMIN_ID = os.getenv("ADMIN_ID")
 
+if API_TOKEN is None or ADMIN_ID is None:
+    raise ValueError("Не найдены переменные окружения: API_TOKEN или ADMIN_ID")
+
+# Преобразуем ADMIN_ID в int
+ADMIN_ID = int(ADMIN_ID)
 
 logging.basicConfig(level=logging.INFO)
 
